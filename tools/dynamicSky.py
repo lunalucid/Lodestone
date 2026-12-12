@@ -3,6 +3,12 @@ import re
 from collections import defaultdict
 from typing import Any, Dict, Optional
 import util as u
+from pathlib import Path
+import parser as p
+
+args = p.parser.parse_args()
+
+csv_path = Path('csv') / args.target
 
 UIMAP_ZONELIGHT_ALIASES: Dict[str, str | list[str]] = {
     'orgrimmar': 'durotarorg',
@@ -43,12 +49,12 @@ paramZones: Dict[int, list[str]] = defaultdict(list)
 
 # -----------------------------------------------------------------------------------------
 with (
-    open('csv/UiMapAssignment.csv', encoding='utf-8-sig', newline='') as f1,
-    open('csv/UiMap.csv', encoding='utf-8-sig', newline='') as f2,
-    open('csv/ZoneLight.csv', encoding='utf-8-sig', newline='') as f3,
-    open('csv/Light.csv', encoding='utf-8-sig', newline='') as f4,
-    open('csv/LightParams.csv', encoding='utf-8-sig', newline='') as f5,
-    open('csv/LightSkybox.csv', encoding='utf-8-sig', newline='') as f6
+    open(csv_path / 'UiMapAssignment.csv', encoding='utf-8-sig', newline='') as f1,
+    open(csv_path / 'UiMap.csv', encoding='utf-8-sig', newline='') as f2,
+    open(csv_path / 'ZoneLight.csv', encoding='utf-8-sig', newline='') as f3,
+    open(csv_path / 'Light.csv', encoding='utf-8-sig', newline='') as f4,
+    open(csv_path / 'LightParams.csv', encoding='utf-8-sig', newline='') as f5,
+    open(csv_path / 'LightSkybox.csv', encoding='utf-8-sig', newline='') as f6
 ):   
 
     uiMapAssignment = csv.DictReader(f1, delimiter=';')
@@ -64,9 +70,9 @@ with (
 
 '''
 
-    with open(f"{u.ROOT_DATA_PATH}/MapData.lua", 'w', encoding='utf-8') as out:
+    with open(f"{u.ROOT_DATA_PATH}/{args.target.title()}/MapData.lua", 'w', encoding='utf-8') as out:
         print('Generating MapData.lua...')
-        u.outLine(out, 0, f'{FILE_HEADER}{COMMENT}DynamicSky.MAP_DATA = {{')
+        u.outLine(out, 0, f'{FILE_HEADER}{COMMENT}DynamicSky.MAP_DATA_{u.PROJECT_IDS[args.target]} = {{')
 
         lightData: Dict[str, str] = {}
         for row in light:
@@ -175,11 +181,11 @@ print('Successfully generated MapData.lua')
 
 # -----------------------------------------------------------------------------------------
 
-with open('csv/LightData.csv', encoding='utf-8-sig', newline='') as f:
+with open(csv_path / 'LightData.csv', encoding='utf-8-sig', newline='') as f:
     reader = csv.DictReader(f, delimiter=';')
-    with open(f"{u.ROOT_DATA_PATH}/LightData.lua", 'w', encoding='utf-8') as out:
+    with open(f"{u.ROOT_DATA_PATH}/{args.target.title()}/LightData.lua", 'w', encoding='utf-8') as out:
         print('Generating LightData.lua...')
-        u.outLine(out, 0, f'{FILE_HEADER}-- [LightParamID] (from MapData.lua) -> (match time) [Time] -> gradient colors\n\nDynamicSky.LIGHT_DATA = {{')
+        u.outLine(out, 0, f'{FILE_HEADER}-- [LightParamID] (from MapData.lua) -> (match time) [Time] -> gradient colors\n\nDynamicSky.LIGHT_DATA_{u.PROJECT_IDS[args.target]} = {{')
 
         grouped_data: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
 

@@ -1,4 +1,4 @@
-﻿## Interface: 120100
+﻿## Interface: 120107, 16001
 ## Title: Lodestone
 ## Author: Lunalucid
 ## Version: 0.1.5
@@ -30,9 +30,12 @@ Core\DB.lua
 Core\Util.lua
 Core\API.lua
 
-Data\Generated\GameData.lua
-Data\Generated\LightData.lua
-Data\Generated\MapData.lua
+Data\Generated\Retail\GameData.lua
+Data\Generated\Retail\LightData.lua
+Data\Generated\Retail\MapData.lua
+Data\Generated\Forever\GameData.lua
+Data\Generated\Forever\LightData.lua
+Data\Generated\Forever\MapData.lua
 Data\Generated\PinTextureData.lua
 
 Config\Config.lua

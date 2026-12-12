@@ -1,12 +1,18 @@
 import csv
 from typing import Dict
 import util as u
+from pathlib import Path
+import parser as p
+
+args = p.parser.parse_args()
+
+csv_path = Path('csv') / args.target
 
 FILE_HEADER = 'local _, Lodestone = ...\n'
 
 # -----------------------------------------------------------------------------------------
 with (
-    open('csv/Profession.csv', encoding='utf-8-sig', newline='') as f1,
+    open(csv_path / 'Profession.csv', encoding='utf-8-sig', newline='') as f1,
 ):
 
     profession = csv.DictReader(f1, delimiter=';')
@@ -16,9 +22,9 @@ with (
   Consolidated data from Profession,
 ]]\n\n'''
 
-    with open(f"{u.ROOT_DATA_PATH}/GameData.lua", 'w', encoding='utf-8') as out:
+    with open(f"{u.ROOT_DATA_PATH}/{args.target.title()}/GameData.lua", 'w', encoding='utf-8') as out:
         print('Generating GameData.lua...')
-        u.outLine(out, 0, f'{FILE_HEADER}{COMMENT}Lodestone.GAME_DATA = {{')
+        u.outLine(out, 0, f'{FILE_HEADER}{COMMENT}Lodestone.GAME_DATA_{u.PROJECT_IDS[args.target]} = {{')
 
         gameData: Dict[str, Dict[str, str]|list[str]] = {}
 

@@ -4,6 +4,12 @@ from typing import Any, Dict, Optional, Tuple, TextIO
 
 ROOT_DATA_PATH = '../Lodestone/Data/Generated'
 
+PROJECT_IDS = {
+    'retail': 1,
+    # 'classic': 2, -- nope, not worth it lol
+    'forever': 18
+}
+
 def indent(level: int):
     return '  ' * level
 
