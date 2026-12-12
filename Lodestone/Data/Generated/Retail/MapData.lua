@@ -6,7 +6,7 @@ local DynamicSky = Lodestone.DynamicSky
   Consolidated data from UiMap, UiMapAssignment, ZoneLight, Light, Light Params, LightSkybox data tables
 ]]
 
-DynamicSky.MAP_DATA = {
+DynamicSky.MAP_DATA_1 = {
   [1] = {
     [1] = { ------------------ Durotar
       lightParamId = 5985,
