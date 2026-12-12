@@ -27,7 +27,8 @@ end
 
 function DynamicSky.getLightDataTime(lightParamID)
   local time = DynamicSky.getLightTimeIndex()
-  local lightData = DynamicSky.LIGHT_DATA[lightParamID] or DynamicSky.LIGHT_DATA[0]
+  local versionData = DynamicSky['LIGHT_DATA_' .. WOW_PROJECT_ID] or DynamicSky.LIGHT_DATA_1
+  local lightData = versionData[lightParamID] or versionData[0]
   if not lightData then return nil end
 
   local closestKey, closestDist = nil, math.huge
@@ -46,7 +47,8 @@ function DynamicSky.getMapData()
   local continentID = mapID
   local uiMapID = C_Map.GetBestMapForUnit('player')
 
-  local continentData = continentID and DynamicSky.MAP_DATA[continentID]
+  local versionData = DynamicSky['MAP_DATA_' .. WOW_PROJECT_ID] or DynamicSky.MAP_DATA_1
+  local continentData = continentID and versionData[continentID]
   local mapData = continentData and uiMapID and continentData[uiMapID]
 
   return mapData or nil
