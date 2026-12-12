@@ -226,7 +226,8 @@ local function generateBackgroundTextures()
   Lodestone.Util.consolidateTables(QUEST_BG_CONFIG, SpotFrame.BACKGROUND_TEXTURES['Quests'], {label = '', bg = QUEST_BACKGROUND_BASE .. '%s', atlas = ''})
 
   -- Professions
-  local professionIds = Lodestone.GAME_DATA['Profession']
+  local gameData = Lodestone['GAME_DATA_' .. WOW_PROJECT_ID] or Lodestone.GAME_DATA_1
+  local professionIds = gameData and gameData['Profession']
   local professions = {}
   if professionIds then
     for _, professionId in pairs(professionIds) do

@@ -4,7 +4,7 @@ local _, Lodestone = ...
   Consolidated data from Profession,
 ]]
 
-Lodestone.GAME_DATA = {
+Lodestone.GAME_DATA_1 = {
   ['Profession'] = {
     129,
     164,

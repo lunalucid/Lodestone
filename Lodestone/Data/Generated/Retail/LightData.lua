@@ -4,7 +4,7 @@ local DynamicSky = Lodestone.DynamicSky
 
 -- [LightParamID] (from MapData.lua) -> (match time) [Time] -> gradient colors
 
-DynamicSky.LIGHT_DATA = {
+DynamicSky.LIGHT_DATA_1 = {
   [16] = { ------------------- Swamp of Sorrows
     [0] = { ------------------ 12:00 AM
       direct = '#332516',
